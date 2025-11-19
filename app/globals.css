@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  /* HubX-inspired Dark Theme Palette */
+  --primary: #3b82f6;
+  /* Bright Blue */
+  --primary-hover: #60a5fa;
+  --secondary: #8b5cf6;
+  /* Violet/Purple accent */
+  --accent: #f43f5e;
+  /* Rose/Pink accent */
+
+  --background: #0B0F19;
+  /* Deep dark blue/gray background */
+  --foreground: #F8FAFC;
+  /* Off-white text */
+
+  --card: #111827;
+  /* Slightly lighter dark for cards */
+  --card-foreground: #F8FAFC;
+
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+
+  --border: #1E293B;
+  --input: #1E293B;
+
+  --success: #10b981;
+  --warning: #f59e0b;
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  --gradient-dark: linear-gradient(to bottom, #0B0F19, #111827);
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
