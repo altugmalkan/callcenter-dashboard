@@ -7,9 +7,12 @@ import Testimonials from "@/components/Testimonials"
 import FAQ from "@/components/FAQ"
 import SignupForm from "@/components/SignupForm"
 
+import { Navbar } from "@/components/Navbar";
+
 export default function Home() {
     return (
-        <main className="min-h-screen bg-background text-foreground overflow-hidden">
+        <main className="min-h-screen bg-background text-foreground overflow-hidden relative">
+            <Navbar />
             <Hero />
             <Problem />
             <Solution />

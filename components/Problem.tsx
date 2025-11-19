@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
@@ -6,7 +6,8 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Slider } from "@/components/ui/slider"
 import { BentoGrid, BentoGridItem } from "@/components/ui/bento-grid"
-import { PhoneOff, Clock, UserX, Banknote } from "lucide-react"
+import { PhoneOff, Clock, UserX, Banknote, DollarSign } from "lucide-react"
+import { FadeIn } from "@/components/FadeIn"
 
 export default function Problem() {
     const [missedCalls, setMissedCalls] = useState([5])
@@ -39,35 +40,39 @@ export default function Problem() {
             title: "Lost Revenue",
             description: "Every missed call is a potential sale that walked away.",
             header: <div className="flex flex-1 w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 border border-white/5" />,
-            icon: <Banknote className="h-4 w-4 text-success" />,
+            icon: <DollarSign className="h-4 w-4 text-success" />,
         },
     ]
 
     return (
-        <section className="bg-background py-20 lg:py-32 relative overflow-hidden" id="problem">
+        <section className="bg-background py-20 lg:py-32 relative overflow-hidden" id="features">
             <div className="absolute inset-0 bg-grid-white/[0.02] -z-10" />
             <div className="container mx-auto px-4">
-                <div className="mb-16 text-center">
-                    <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">
-                        Every Missed Call is <span className="text-accent">Lost Money</span>
-                    </h2>
-                    <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-                        You're busy running your business. You can't answer the phone 24/7. But your customers expect an instant answer.
-                    </p>
-                </div>
+                <FadeIn>
+                    <div className="mb-16 text-center">
+                        <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl">
+                            Missed Calls = <span className="text-accent">Lost Revenue</span>
+                        </h2>
+                        <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+                            Every time the phone rings and goes to voicemail, a potential customer calls your competitor.
+                        </p>
+                    </div>
+                </FadeIn>
 
-                <BentoGrid className="max-w-4xl mx-auto mb-20">
-                    {items.map((item, i) => (
-                        <BentoGridItem
-                            key={i}
-                            title={item.title}
-                            description={item.description}
-                            header={item.header}
-                            icon={item.icon}
-                            className={i === 3 || i === 6 ? "md:col-span-2 border-white/10 bg-white/5" : "border-white/10 bg-white/5"}
-                        />
-                    ))}
-                </BentoGrid>
+                <FadeIn delay={0.2}>
+                    <BentoGrid className="mx-auto max-w-4xl mb-24">
+                        {items.map((item, i) => (
+                            <BentoGridItem
+                                key={i}
+                                title={item.title}
+                                description={item.description}
+                                header={item.header}
+                                icon={item.icon}
+                                className={i === 3 || i === 6 ? "md:col-span-2" : ""}
+                            />
+                        ))}
+                    </BentoGrid>
+                </FadeIn>
 
                 {/* Calculator Section */}
                 <div className="mx-auto max-w-3xl rounded-2xl bg-card/50 backdrop-blur-sm p-8 shadow-2xl ring-1 ring-white/10 border border-white/5">

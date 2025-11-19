@@ -1,6 +1,9 @@
+"use client";
+
 import { Button } from "@/components/ui/button"
 import { Spotlight } from "@/components/ui/spotlight"
-import { Play } from "lucide-react"
+import { Play, Phone } from "lucide-react"
+import { motion } from "framer-motion";
 
 export default function Hero() {
     return (
@@ -10,7 +13,12 @@ export default function Hero() {
                 fill="white"
             />
             <div className="container relative z-10 mx-auto px-4 text-center">
-                <div className="mx-auto max-w-4xl">
+                <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5 }}
+                    className="mx-auto max-w-4xl"
+                >
                     <h1 className="bg-opacity-50 bg-gradient-to-b from-white to-white/60 bg-clip-text text-center text-5xl font-bold text-transparent md:text-7xl tracking-tight">
                         Never Miss Another <br />
                         <span className="bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent">Customer Call Again</span>
@@ -20,55 +28,53 @@ export default function Hero() {
                     </p>
 
                     <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                        <Button size="xl" className="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-lg border border-white/20 no-underline group cursor-pointer relative shadow-2xl shadow-primary/20 rounded-full p-px text-xs font-semibold leading-6 text-white inline-block transition-all duration-300 hover:scale-105">
-                            <span className="absolute inset-0 overflow-hidden rounded-full">
-                                <span className="absolute inset-0 rounded-full bg-[image:radial-gradient(75%_100%_at_50%_0%,rgba(56,189,248,0.6)_0%,rgba(56,189,248,0)_75%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                            </span>
-                            <div className="relative flex space-x-2 items-center z-10 rounded-full bg-black/50 py-3 px-8 ring-1 ring-white/10">
-                                <span className="text-lg font-bold bg-gradient-to-r from-white to-white/80 bg-clip-text text-transparent">Get Early Access</span>
-                            </div>
-                            <span className="absolute -bottom-0 left-[1.125rem] h-px w-[calc(100%-2.25rem)] bg-gradient-to-r from-primary/0 via-primary/90 to-primary/0 transition-opacity duration-500 group-hover:opacity-40" />
-                        </Button>
-                        <p className="text-sm text-muted-foreground">14-day free trial</p>
                     </div>
+                    <div className="mt-20 relative mx-auto max-w-5xl">
+                        {/* Audio Player UI Placeholder - Made to look like a sleek dashboard component */}
+                        <div className="relative rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl p-8 shadow-2xl shadow-primary/10 overflow-hidden group hover:border-primary/30 transition-colors duration-500">
+                            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
-                    {/* Trust Badges */}
-                    <div className="mt-12 flex flex-wrap justify-center gap-6 text-sm text-muted-foreground font-medium">
-                        <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/5 backdrop-blur-sm">
-                            <svg className="h-5 w-5 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                            </svg>
-                            7-minute setup
-                        </div>
-                        <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/5 backdrop-blur-sm">
-                            <svg className="h-5 w-5 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                            </svg>
-                            No technical skills needed
-                        </div>
-                        <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/5 backdrop-blur-sm">
-                            <svg className="h-5 w-5 text-success" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                            </svg>
-                            Works with any phone
-                        </div>
-                    </div>
+                            {/* Floating elements for "alive" feel */}
+                            <motion.div
+                                animate={{ y: [0, -10, 0] }}
+                                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                                className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl"
+                            />
+                            <motion.div
+                                animate={{ y: [0, 10, 0] }}
+                                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                                className="absolute -bottom-10 -left-10 h-40 w-40 rounded-full bg-secondary/20 blur-3xl"
+                            />
 
-                    {/* Audio Player Placeholder */}
-                    <div className="mt-16 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-md shadow-2xl shadow-primary/10 max-w-md mx-auto">
-                        <div className="mb-4 text-xs font-bold uppercase tracking-widest text-muted-foreground">Listen to a demo call</div>
-                        <div className="flex items-center gap-4">
-                            <button className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/30 hover:shadow-primary/50 transition-all hover:scale-105">
-                                <Play className="h-5 w-5 ml-1 fill-current" />
-                            </button>
-                            <div className="h-2 flex-1 rounded-full bg-white/10 overflow-hidden">
-                                <div className="h-full w-1/3 rounded-full bg-gradient-to-r from-primary to-secondary"></div>
+                            <div className="flex items-center justify-between gap-4 relative z-10">
+                                <div className="flex items-center gap-4">
+                                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/20 text-primary ring-1 ring-primary/50">
+                                        <Phone className="h-6 w-6 animate-[wiggle_1s_ease-in-out_infinite]" />
+                                    </div>
+                                    <div className="text-left">
+                                        <p className="text-sm font-medium text-muted-foreground">Incoming Call</p>
+                                        <p className="text-lg font-bold text-white">Potential Customer</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-center gap-3">
+                                    <div className="flex space-x-1">
+                                        {[1, 2, 3, 4, 5].map((i) => (
+                                            <motion.div
+                                                key={i}
+                                                animate={{ height: [10, 24, 10] }}
+                                                transition={{ duration: 1, repeat: Infinity, delay: i * 0.1 }}
+                                                className="h-6 w-1 rounded-full bg-primary"
+                                            />
+                                        ))}
+                                    </div>
+                                    <div className="rounded-full bg-green-500/20 px-3 py-1 text-xs font-medium text-green-500 border border-green-500/30">
+                                        AI Answering...
+                                    </div>
+                                </div>
                             </div>
-                            <span className="text-sm font-medium text-white/80">0:45</span>
                         </div>
-                        <p className="mt-4 text-sm italic text-muted-foreground">"Hello! I'd like to make a reservation for Friday night..."</p>
                     </div>
-                </div>
+                </motion.div>
             </div>
         </section>
     )
